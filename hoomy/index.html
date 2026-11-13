@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Belle Bretonnière · Tableau de bord Hoomy</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f9fc; --surface:#ffffff; --surface-2:#e8f3f9; --line:#c9dde9;
+  --text:#0b2f45; --muted:#46607a; --primary:#0369a1; --on-primary:#ffffff;
+  --cta:#c2410c; --on-cta:#ffffff; --ok:#0f766e; --ok-bg:#ccf3ec; --ok-line:#7fd6c9;
+  --no:#475569; --no-bg:#e2e8f0; --warn:#9a3412; --warn-bg:#ffedd5;
+  --shadow:0 1px 2px rgba(11,47,69,.06),0 8px 24px rgba(11,47,69,.08);
+  --radius:16px; --serif:'Lora',Georgia,'Times New Roman',serif;
+  --sans:'Raleway',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#07161f; --surface:#0e2331; --surface-2:#12303f; --line:#24475a;
+    --text:#e6f1f7; --muted:#a3bccc; --primary:#38bdf8; --on-primary:#04202e;
+    --cta:#fb923c; --on-cta:#2a1202; --ok:#2dd4bf; --ok-bg:#0f3b3a; --ok-line:#1f6f69;
+    --no:#a3b4c4; --no-bg:#1b3140; --warn:#fdba74; --warn-bg:#3a2210;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#07161f; --surface:#0e2331; --surface-2:#12303f; --line:#24475a;
+  --text:#e6f1f7; --muted:#a3bccc; --primary:#38bdf8; --on-primary:#04202e;
+  --cta:#fb923c; --on-cta:#2a1202; --ok:#2dd4bf; --ok-bg:#0f3b3a; --ok-line:#1f6f69;
+  --no:#a3b4c4; --no-bg:#1b3140; --warn:#fdba74; --warn-bg:#3a2210;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0}
+h2{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem);font-weight:600}
+a{color:var(--primary)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px}
+button,.btn{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid transparent;font-weight:600;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s}
+.btn-cta{background:var(--cta);color:var(--on-cta)}
+.btn-cta:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.icon-btn{width:44px;height:44px;padding:0}
+
+/* top bar */
+.bar{position:sticky;top:12px;z-index:30;margin:12px auto 0;max-width:1180px;padding:0 16px}
+.bar-in{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.05rem;white-space:nowrap;margin-right:auto}
+.brand small{display:block;font:500 .72rem/1 var(--sans);color:var(--muted);letter-spacing:.04em}
+nav.links{display:flex;gap:4px}
+nav.links a{padding:10px 12px;border-radius:999px;text-decoration:none;color:var(--text);font-weight:600;font-size:.92rem}
+nav.links a:hover{background:var(--surface-2)}
+@media (max-width:860px){nav.links{display:none}}
+@media (max-width:520px){.bar-in .btn-cta span{display:none}.bar-in .btn-cta{padding:0;width:44px}}
+
+/* hero */
+.hero{position:relative;margin:-64px 0 0;min-height:min(78vh,640px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0b2f45}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,30,.35) 0%,rgba(4,20,30,.15) 35%,rgba(4,20,30,.88) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:40px;padding-top:120px;width:100%}
+.eyebrow{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;opacity:.95}
+.hero h1{font-size:clamp(2rem,1.2rem + 4vw,3.6rem);font-weight:700;margin:8px 0 10px;max-width:16ch;text-wrap:balance}
+.hero p.lead{max-width:56ch;margin:0 0 20px;font-size:1.05rem;opacity:.96}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px;padding:0;list-style:none}
+.chips li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);font-weight:600;font-size:.92rem}
+
+section.blk{padding:56px 0 8px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;gap:12px 24px;margin-bottom:20px}
+.sec-head p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.sec-head .tools{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:-28px;position:relative;z-index:2}
+.kpi{padding:18px 20px}
+.kpi .k{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;font-size:.85rem}
+.kpi .v{font-family:var(--serif);font-weight:700;font-size:1.7rem;margin-top:6px;line-height:1.15}
+.kpi .s{color:var(--muted);font-size:.88rem;margin-top:2px;min-height:1.4em}
+.skeleton{display:inline-block;width:8ch;height:1em;border-radius:6px;background:linear-gradient(90deg,var(--surface-2),var(--line),var(--surface-2));background-size:200% 100%;animation:sh 1.4s linear infinite;vertical-align:middle}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* progress */
+.prog{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.9rem}
+.prog progress{width:140px;height:8px;accent-color:var(--primary)}
+
+/* calendar */
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 16px;padding:0;list-style:none;font-size:.9rem}
+.legend li{display:inline-flex;align-items:center;gap:8px}
+.sw{width:18px;height:18px;border-radius:5px;border:1px solid var(--ok-line);display:inline-block}
+.sw.open,.d.open{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line)}
+.sw.closed,.d.closed{background:repeating-linear-gradient(135deg,var(--no-bg) 0 4px,transparent 4px 8px),var(--no-bg);color:var(--no);border-color:var(--line)}
+.sw.future,.d.future{background:transparent;color:var(--muted);border:1px dashed var(--muted)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.month{padding:16px}
+.month h3{font-size:1.05rem;text-transform:capitalize;margin-bottom:10px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.dow span{font-size:.7rem;color:var(--muted);font-weight:600;padding-bottom:4px}
+.d{aspect-ratio:1;display:grid;place-items:center;border-radius:7px;font-size:.78rem;font-weight:600;border:1px solid transparent}
+.d.pad{visibility:hidden}
+.d.past{opacity:.35}
+.msum{margin:10px 0 0;font-size:.82rem;color:var(--muted);line-height:1.4}
+
+/* prices */
+.pm{margin-bottom:22px}
+.pm h3{font-size:1.05rem;text-transform:capitalize;margin-bottom:10px}
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.wk{position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--ok-line);background:var(--ok-bg);color:var(--text);min-height:76px;overflow:hidden;transition:border-color .2s,transform .2s}
+button.wk:hover{border-color:var(--primary)}
+.wk .dt{font-size:.82rem;color:var(--muted);font-weight:600}
+.wk .pr{font-family:var(--serif);font-size:1.25rem;font-weight:700}
+.wk .pr s{font:500 .8rem var(--sans);color:var(--muted);margin-left:6px}
+.wk .nt{font-size:.78rem;color:var(--muted)}
+.wk .bar2{position:absolute;left:0;bottom:0;height:4px;background:var(--ok);width:var(--w,50%)}
+.wk.full{background:repeating-linear-gradient(135deg,var(--no-bg) 0 5px,transparent 5px 10px),var(--no-bg);border-color:var(--line);color:var(--no);cursor:default}
+.wk.full .pr{font-size:1rem;font-family:var(--sans);font-weight:700}
+.wk.unk{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--surface-2);color:var(--muted);font-size:.88rem;display:flex;gap:10px;align-items:flex-start}
+.note svg{margin-top:2px}
+
+/* checker */
+.checker{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;padding:22px}
+@media (max-width:820px){.checker{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:.9rem}
+.field input,.field select{min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+.result{border-radius:14px;border:1px dashed var(--line);padding:18px;min-height:180px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.result.ok{border:1px solid var(--ok-line);background:var(--ok-bg)}
+.result.no{border:1px solid var(--line);background:var(--no-bg)}
+.result.err{border:1px solid var(--warn);background:var(--warn-bg);color:var(--warn)}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.big{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1.1}
+.big s{font:500 1rem var(--sans);color:var(--muted);margin-left:8px}
+.rows{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:.92rem}
+.rows li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid color-mix(in srgb,var(--text) 12%,transparent);padding-top:6px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(120px,17vw);gap:10px}
+.gal button{padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--surface-2);position:relative}
+.gal button:first-child{grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s,filter .2s}
+.gal button:hover img{transform:scale(1.04)}
+@media (max-width:720px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:44vw}}
+dialog.lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}
+dialog.lb::backdrop{background:rgba(2,10,16,.92)}
+.lb-in{display:grid;grid-template-rows:auto 1fr;height:100%;padding:12px}
+.lb-top{display:flex;align-items:center;gap:12px;justify-content:space-between;color:#fff}
+.lb-stage{position:relative;display:grid;place-items:center;min-height:0}
+.lb-stage img{max-width:100%;max-height:calc(100vh - 90px);object-fit:contain;border-radius:8px}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.lb .nav.l{left:4px}.lb .nav.r{right:4px}
+.lb .icon-btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;display:grid;place-items:center}
+
+/* about */
+details.about{padding:18px 20px}
+details.about summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details.about p{white-space:pre-line;color:var(--muted);max-width:80ch}
+
+footer{margin-top:56px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.banner{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);padding:12px 18px;border-radius:12px;font-weight:600;max-width:calc(100vw - 32px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><path d="M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-ref" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand">La Belle Bretonnière<small>KERLOUAN · FINISTÈRE</small></div>
+    <nav class="links" aria-label="Sections">
+      <a href="#calendrier">Calendrier</a><a href="#prix">Prix</a><a href="#verifier">Vérifier</a><a href="#photos">Photos</a>
+    </nav>
+    <button class="btn btn-ghost icon-btn" id="theme" type="button" aria-label="Basculer le thème clair ou sombre"><svg class="i" id="theme-i"><use href="#i-moon"/></svg></button>
+    <a class="btn btn-cta" id="cta-top" href="#" target="_blank" rel="noopener"><span>Voir sur Hoomy</span><svg class="i"><use href="#i-ext"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="t">
+    <img id="hero-img" alt="La Belle Bretonnière, gîte à Kerlouan : photo de couverture" fetchpriority="high">
+    <div class="wrap">
+      <div class="eyebrow">Côte des Légendes · Bretagne</div>
+      <h1 id="t">La Belle Bretonnière</h1>
+      <p class="lead">Un gîte au charme authentique, ancienne ferme bretonne du XIXᵉ siècle entièrement rénovée, à 800 mètres des plages sauvages.</p>
+      <ul class="chips" id="chips"></ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="kpis" id="kpis" aria-live="polite"></div>
+
+    <section class="blk" id="calendrier" aria-labelledby="h-cal">
+      <div class="sec-head">
+        <div><h2 id="h-cal">Calendrier de disponibilité</h2>
+        <p>Dates ouvertes à la réservation sur le site Hoomy, mois par mois.</p></div>
+        <div class="tools"><button class="btn btn-ghost" id="r-open" type="button"><svg class="i"><use href="#i-ref"/></svg>Actualiser</button></div>
+      </div>
+      <ul class="legend" aria-label="Légende">
+        <li><span class="sw open"></span>Ouvert à la réservation</li>
+        <li><span class="sw closed"></span>Indisponible (réservé ou bloqué)</li>
+        <li id="lg-future" hidden><span class="sw future"></span>Pas encore ouvert (aucun tarif publié)</li>
+      </ul>
+      <div class="months" id="months"></div>
+      <div class="note"><svg class="i"><use href="#i-info"/></svg><span>Le site ne permet pas de distinguer une réservation d'un blocage posé par le propriétaire ou l'agence. Les dates « Indisponibles » peuvent donc être l'un ou l'autre.</span></div>
+    </section>
+
+    <section class="blk" id="prix" aria-labelledby="h-prix">
+      <div class="sec-head">
+        <div><h2 id="h-prix">Prix semaine par semaine</h2>
+        <p>Séjours de 7 nuits, arrivée le samedi, pour 2 adultes, hors taxe de séjour. Cliquez une semaine pour la vérifier en direct.</p></div>
+        <div class="tools">
+          <div class="prog" id="prog" hidden><progress id="prog-bar" max="1" value="0" aria-label="Avancement de l'analyse"></progress><span id="prog-t"></span></div>
+          <button class="btn btn-ghost" id="r-scan" type="button"><svg class="i"><use href="#i-ref"/></svg>Réanalyser</button>
+        </div>
+      </div>
+      <div id="weeks"></div>
+      <div class="note"><svg class="i"><use href="#i-info"/></svg><span>Prix lus sur le module de réservation de Hoomy. Quand Hoomy affiche une offre, le prix barré est le tarif normal. L'analyse est mise en cache 24 h pour ne pas solliciter le site.</span></div>
+    </section>
+
+    <section class="blk" id="verifier" aria-labelledby="h-ver">
+      <div class="sec-head"><div><h2 id="h-ver">Vérifier une date en direct</h2>
+      <p>Interroge le site Hoomy à l'instant même, comme le ferait un voyageur.</p></div></div>
+      <div class="card checker">
+        <form id="f" novalidate>
+          <div class="field"><label for="arr">Date d'arrivée</label><input id="arr" type="date" required></div>
+          <div class="field"><label for="nts">Nombre de nuits</label>
+            <select id="nts"></select></div>
+          <button class="btn btn-cta" id="go" type="submit"><svg class="i"><use href="#i-cal"/></svg><span>Vérifier la disponibilité</span></button>
+        </form>
+        <div class="result" id="res" aria-live="polite"><span style="color:var(--muted)">Choisissez une date puis lancez la vérification.</span></div>
+      </div>
+    </section>
+
+    <section class="blk" id="photos" aria-labelledby="h-ph">
+      <div class="sec-head"><div><h2 id="h-ph">Photos</h2><p id="ph-sub"></p></div></div>
+      <div class="gal" id="gal"></div>
+    </section>
+
+    <section class="blk" aria-label="Description">
+      <details class="card about"><summary>Description publiée par Hoomy (en anglais)</summary><p id="desc" lang="en"></p></details>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <div id="foot">Données lues sur locations.hoomy.fr · outil de suivi personnel, non officiel.</div>
+</div></footer>
+
+<dialog class="lb" id="lb" aria-label="Visionneuse de photos">
+  <div class="lb-in">
+    <div class="lb-top"><span id="lb-c" aria-live="polite"></span>
+      <button class="icon-btn" id="lb-x" type="button" aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="lb-stage">
+      <button class="icon-btn nav l" id="lb-p" type="button" aria-label="Photo précédente"><svg class="i"><use href="#i-l"/></svg></button>
+      <img id="lb-img" alt="">
+      <button class="icon-btn nav r" id="lb-n" type="button" aria-label="Photo suivante"><svg class="i"><use href="#i-r"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<div class="banner" id="offline" role="alert" hidden>Le serveur local est arrêté. Relancez « Ouvrir La Belle Bretonniere.bat ».</div>
+
+<script>window.__STATIC__={"generated": "2026-11-13T16:09:06", "listing": {"url": "https://locations.hoomy.fr/en/rentals/house-kerlouan-800-m-from-the-beach-house-for-6-with-garden-584213.html", "title": "800 m from the beach, house for 6 with garden", "reference": "584213", "description": "Welcome to Kerlouan, to La Belle Bretonnière, a holiday cottage with authentic charm located just 800 metres from the wild beaches of the Côte des Légendes. This former 19th-century Breton farmhouse, completely renovated, combines the character of the old with modern comfort. Ideal for holidays with family or friends, it can accommodate up to 6 travellers in a peaceful environment, with a large garden and a sunny terrace with barbecue, where you can fully enjoy the sweetness of Breton living. Between walks on the coastal path, discovery of picturesque villages and relaxation on the fine sandy beaches, the region offers many activities.Pass through the front door and discover a large, welcoming living space, comprising a bright lounge with TV corner and wood-burning stove, perfect for cosy evenings. The open-plan kitchen, fully equipped (refrigerator, oven, microwave, dishwasher), also has a filter coffee maker, a Senseo machine, a kettle and a toaster, so you can cook as if you were at home. The dining table will allow you to share your meals indoors, or on the terrace on fine days. In the evening, gather in the lounge area, comfortably settled by the fireside, in the sofas in front of the television.The floor consists of three bedrooms: one bedroom with a Queen Size bed (160x200 cm), another with a double bed (140x200 cm) and a third equipped with two single beds (90x190cm).The bathroom has a large walk-in shower, a hairdryer and a toilet.A washing machine, a tumble dryer, a travel cot and a high chair are at your disposal.You will be able to park your vehicles easily in the private courtyard (up to 3 cars). You will be able to store your bicycles in the barn.Useful information:- This accommodation has Wi-Fi access- This furnished property is not accessible to people with reduced mobility- Animals are not accepted in this rental- The tourist tax is added to the rental amount and must be paid before your stayIdeally located, the rental is situated at:- 800 m from Cremiou beach- 1 km from the restaurant \"Le Calao\",- 2.3 km from the Meneham site and the restaurant \"Bistrot des légendes\",- 3 km from Pontusval Lighthouse- 3 km from Kerlouan town centre- 3 km from the supermarket \"E.Leclerc Express Kerlouan\",- 3 km from the restaurant \"Surnaturel\",- 4 km from Brignogan-Plages Nautical Centre- 4 km from Brignogan-Plages town centre- 4 km from the supermarket \"Carrefour express de Brignogan Plage\",- 5 km from Pagan Surf School (Boutrouille beach)- 28 km from the amusement park \"La récré des 3 curés\",- 35 km from \"Aéroport Brest Bretagne\" airport,- 45 km from Brest railway station,- 45 km from \"La cavale blanche\" hospitalKerlouan, located on the Coast of Legends in Finistère, captivates with its white sandy beaches and preserved dunes. The historic village of Meneham, with its restored thatched cottages and former guardhouse, immerses visitors in Breton maritime history. The surrounding area is ideal for hiking on the GR34, practising water sports such as surfing, kayaking or paddleboarding, as well as for rock pooling and observing protected nature. You can also discover the picturesque Pontusval lighthouse and remarkable maritime panoramas.This rental benefits from a concierge service with a team available throughout your stay for personalised services.Household linen is offered as an option, depending on your desired comfort level. Any linen ordered is provided upon your arrival for the duration of your stay, with no possibility of replacement, and housekeeping during your stay is outside our scope of services.The accommodation does not have a socket specially designed for charging electric vehicles. For safety reasons, please do not use domestic sockets and instead use a dedicated charging point.REF : Hoomy12509", "image": "https://locations.hoomy.fr/en/rentals/photos/bk_hoomy/1753697442c3fd2cd2147f49ab14e3c7d6b56b5b5e/1753697452f13387930c23c7fd10f99a0c9ea37ee4.jpg", "price_from_eur": 65.0, "agency": "Hoomy"}, "open": [{"from": "2026-11-01", "to": "2026-12-25", "nights": 55}, {"from": "2027-01-01", "to": "2027-05-28", "nights": 148}, {"from": "2027-06-19", "to": "2027-06-27", "nights": 9}, {"from": "2027-08-21", "to": "2027-08-29", "nights": 9}, {"from": "2027-09-04", "to": "2028-11-30", "nights": 454}], "scan": {"status": "done", "done": 56, "total": 56, "updated": "2026-11-13T16:05:07", "weeks": [{"from": "2026-11-21", "total_eur": 673.47, "offer_total_eur": 580.77, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": null, "instant_confirmation": true, "available": true}, {"from": "2026-11-28", "total_eur": 673.47, "offer_total_eur": 580.77, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": null, "instant_confirmation": true, "available": true}, {"from": "2026-12-05", "total_eur": 673.47, "offer_total_eur": 580.77, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2026-11-19", "instant_confirmation": true, "available": true}, {"from": "2026-12-12", "total_eur": 673.47, "offer_total_eur": 580.77, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2026-11-13", "instant_confirmation": true, "available": true}, {"from": "2026-12-19", "total_eur": 696.12, "offer_total_eur": 642.92, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2026-11-20", "instant_confirmation": true, "available": true}, {"from": "2026-12-26", "available": false}, {"from": "2027-01-02", "total_eur": 674.75, "offer_total_eur": 594.85, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2026-12-04", "instant_confirmation": true, "available": true}, {"from": "2027-01-09", "total_eur": 673.47, "offer_total_eur": 580.77, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2026-12-11", "instant_confirmation": true, "available": true}, {"from": "2027-01-16", "total_eur": 673.47, "offer_total_eur": 580.77, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2026-12-18", "instant_confirmation": true, "available": true}, {"from": "2027-01-23", "total_eur": 673.47, "offer_total_eur": 580.77, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2026-12-25", "instant_confirmation": true, "available": true}, {"from": "2027-01-30", "total_eur": 673.95, "offer_total_eur": 586.0, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-01-01", "instant_confirmation": true, "available": true}, {"from": "2027-02-06", "total_eur": 676.05, "offer_total_eur": 609.1, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-01-08", "instant_confirmation": true, "available": true}, {"from": "2027-02-13", "total_eur": 676.05, "offer_total_eur": 609.1, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-01-15", "instant_confirmation": true, "available": true}, {"from": "2027-02-20", "total_eur": 676.05, "offer_total_eur": 609.1, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-01-22", "instant_confirmation": true, "available": true}, {"from": "2027-02-27", "total_eur": 676.05, "offer_total_eur": 609.1, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-01-29", "instant_confirmation": true, "available": true}, {"from": "2027-03-06", "total_eur": 673.95, "offer_total_eur": 586.0, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-02-05", "instant_confirmation": true, "available": true}, {"from": "2027-03-13", "total_eur": 673.47, "offer_total_eur": 580.77, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-02-12", "instant_confirmation": true, "available": true}, {"from": "2027-03-20", "total_eur": 674.23, "offer_total_eur": 589.13, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-02-19", "instant_confirmation": true, "available": true}, {"from": "2027-03-27", "total_eur": 762.61, "offer_total_eur": 703.31, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-02-26", "instant_confirmation": true, "available": true}, {"from": "2027-04-03", "total_eur": 719.01, "offer_total_eur": 663.71, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-03-05", "instant_confirmation": true, "available": true}, {"from": "2027-04-10", "total_eur": 715.74, "offer_total_eur": 660.74, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-03-12", "instant_confirmation": true, "available": true}, {"from": "2027-04-17", "total_eur": 726.64, "offer_total_eur": 670.64, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-03-19", "instant_confirmation": true, "available": true}, {"from": "2027-04-24", "total_eur": 763.09, "offer_total_eur": 708.54, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-03-26", "instant_confirmation": true, "available": true}, {"from": "2027-05-01", "total_eur": 842.23, "offer_total_eur": 809.08, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-04-02", "instant_confirmation": true, "available": true}, {"from": "2027-05-08", "total_eur": 800.62, "offer_total_eur": 769.37, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-04-09", "instant_confirmation": true, "available": true}, {"from": "2027-05-15", "total_eur": 819.23, "offer_total_eur": 787.13, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-04-16", "instant_confirmation": true, "available": true}, {"from": "2027-05-22", "total_eur": 745.87, "offer_total_eur": 717.12, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-04-23", "instant_confirmation": true, "available": true}, {"from": "2027-05-29", "available": false}, {"from": "2027-06-05", "available": false}, {"from": "2027-06-12", "available": false}, {"from": "2027-06-19", "total_eur": 846.36, "offer_total_eur": 799.6, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-05-21", "instant_confirmation": true, "available": true}, {"from": "2027-06-26", "available": false}, {"from": "2027-07-03", "available": false}, {"from": "2027-07-10", "available": false}, {"from": "2027-07-17", "available": false}, {"from": "2027-07-24", "available": false}, {"from": "2027-07-31", "available": false}, {"from": "2027-08-07", "available": false}, {"from": "2027-08-14", "available": false}, {"from": "2027-08-21", "total_eur": 1248.14, "offer_total_eur": null, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-07-23", "instant_confirmation": true, "available": true}, {"from": "2027-08-28", "available": false}, {"from": "2027-09-04", "total_eur": 795.15, "offer_total_eur": 720.27, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-08-06", "instant_confirmation": true, "available": true}, {"from": "2027-09-11", "total_eur": 738.58, "offer_total_eur": 669.94, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-08-13", "instant_confirmation": true, "available": true}, {"from": "2027-09-18", "total_eur": 737.49, "offer_total_eur": 668.97, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-08-20", "instant_confirmation": true, "available": true}, {"from": "2027-09-25", "total_eur": 725.57, "offer_total_eur": 669.89, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-08-27", "instant_confirmation": true, "available": true}, {"from": "2027-10-02", "total_eur": 711.34, "offer_total_eur": null, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-09-03", "instant_confirmation": true, "available": true}, {"from": "2027-10-09", "total_eur": 748.74, "offer_total_eur": null, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-09-10", "instant_confirmation": true, "available": true}, {"from": "2027-10-16", "total_eur": 752.04, "offer_total_eur": null, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-09-17", "instant_confirmation": true, "available": true}, {"from": "2027-10-23", "total_eur": 743.24, "offer_total_eur": null, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-09-24", "instant_confirmation": true, "available": true}, {"from": "2027-10-30", "total_eur": 734.44, "offer_total_eur": null, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-10-01", "instant_confirmation": true, "available": true}, {"from": "2027-11-06", "total_eur": 748.74, "offer_total_eur": null, "tourist_tax_pp_night_eur": 1.16, "free_cancellation_until": "2027-10-08", "instant_confirmation": true, "available": true}, {"from": "2027-11-13", "available": false}, {"from": "2027-11-20", "available": false}, {"from": "2027-11-27", "available": false}, {"from": "2027-12-04", "available": false}, {"from": "2027-12-11", "available": false}]}, "photos": ["la_belle_bretonniere_01.jpg", "la_belle_bretonniere_02.jpg", "la_belle_bretonniere_03.jpg", "la_belle_bretonniere_04.jpg", "la_belle_bretonniere_05.jpg", "la_belle_bretonniere_06.jpg", "la_belle_bretonniere_07.jpg", "la_belle_bretonniere_08.jpg", "la_belle_bretonniere_09.jpg", "la_belle_bretonniere_10.jpg", "la_belle_bretonniere_11.jpg", "la_belle_bretonniere_12.jpg", "la_belle_bretonniere_13.jpg", "la_belle_bretonniere_14.jpg", "la_belle_bretonniere_15.jpg", "la_belle_bretonniere_16.jpg", "la_belle_bretonniere_17.jpg", "la_belle_bretonniere_18.jpg"]};</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const fmtE=n=>n==null?"–":n.toLocaleString("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+const fmtE2=n=>n==null?"–":n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fD=(d,o)=>d.toLocaleDateString("fr-FR",o||{day:"numeric",month:"long"});
+const fRange=(a,n)=>{const b=addD(a,n),sm=a.getMonth()===b.getMonth();return sm?`${a.getDate()}–${fD(b)}`:`${fD(a,{day:"numeric",month:"short"})} – ${fD(b,{day:"numeric",month:"short"})}`};
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(v===true)e.setAttribute(k,"");else if(v!==false&&v!=null)e.setAttribute(k,v)}for(const k of kids)if(k!=null)e.append(k);return e}
+const icon=id=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","i");s.setAttribute("aria-hidden","true");const u=document.createElementNS("http://www.w3.org/2000/svg","use");u.setAttribute("href","#"+id);s.append(u);return s};
+const ST=window.__STATIC__||null;           /* phone/snapshot mode */
+const PH=ST?"photos/":"/photos/";
+async function api(p){
+  if(ST){const k=p.split("?")[0];
+    if(k==="/listing")return ST.listing; if(k==="/open")return ST.open;
+    if(k==="/scan")return ST.scan; if(k==="/photos")return ST.photos;
+    throw new Error("Indisponible dans la version téléphone");}
+  const r=await fetch(p,{cache:"no-store"});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+
+/* theme */
+function applyTheme(t){document.documentElement.dataset.theme=t;$("#theme-i use").setAttribute("href",t==="dark"?"#i-sun":"#i-moon")}
+(function(){let t=null;try{t=localStorage.getItem("lbb-theme")}catch(e){}
+ if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";applyTheme(t);
+ $("#theme").onclick=()=>{const n=document.documentElement.dataset.theme==="dark"?"light":"dark";applyTheme(n);try{localStorage.setItem("lbb-theme",n)}catch(e){}}})();
+
+/* heartbeat */
+let fails=0;
+if(!ST)setInterval(async()=>{try{await fetch("/ping",{cache:"no-store"});fails=0;$("#offline").hidden=true}catch(e){if(++fails>=2)$("#offline").hidden=false}},15000);
+if(!ST)fetch("/ping").catch(()=>{});
+
+const state={listing:null,open:[],scan:null,photos:[]};
+
+/* listing + hero */
+async function loadListing(){
+  const L=state.listing=await api("/listing");
+  $("#cta-top").href=L.url;
+  $("#desc").textContent=(L.description||"").replace(/\s{2,}/g," ");
+  const chips=$("#chips");chips.replaceChildren(
+    h("li",{},icon("i-users"),"6 voyageurs"),
+    h("li",{},icon("i-wave"),"800 m des plages"),
+    h("li",{},icon("i-home"),"Jardin et terrasse"),
+    L.price_from_eur?h("li",{},icon("i-euro"),`Dès ${fmtE(L.price_from_eur)} / nuit`):null,
+    ST?h("li",{},icon("i-cal"),"Données du "+new Date(ST.generated).toLocaleString("fr-FR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})):null);
+}
+
+/* calendar */
+function openSet(){const s=new Set();for(const w of state.open){for(let d=pd(w.from),e=pd(w.to);d<=e;d=addD(d,1))s.add(iso(d))}return s}
+function horizonEnd(){const w=state.scan&&state.scan.status==="done"?state.scan.weeks:[];const ok=w.filter(x=>x.available===true);return ok.length?addD(pd(ok[ok.length-1].from),7):null}
+function renderCalendar(){
+  const S=openSet(),H=horizonEnd(),today=new Date();today.setHours(0,0,0,0);
+  const root=$("#months");root.replaceChildren();let anyFuture=false;
+  const start=new Date(today.getFullYear(),today.getMonth(),1);
+  for(let i=0;i<14;i++){
+    const m=new Date(start.getFullYear(),start.getMonth()+i,1),last=new Date(m.getFullYear(),m.getMonth()+1,0);
+    const days=h("div",{class:"days","aria-hidden":"true"});
+    const lead=(m.getDay()+6)%7;for(let k=0;k<lead;k++)days.append(h("span",{class:"d pad"}));
+    let runs=[],run=null,fut=false;
+    for(let d=1;d<=last.getDate();d++){
+      const dt=new Date(m.getFullYear(),m.getMonth(),d),k=iso(dt);
+      let cls="closed";
+      if(S.has(k)){ if(H&&dt>H){cls="future";fut=true;anyFuture=true} else cls="open" }
+      if(dt<today)cls+=" past";
+      days.append(h("span",{class:"d "+cls,text:String(d)}));
+      if(cls.startsWith("open")&&dt>=today){ if(run&&run.e===d-1)run.e=d;else{run={s:d,e:d};runs.push(run)} }
+    }
+    const mn=m.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+    let sum;
+    if(runs.length===0)sum=fut?"Pas encore ouvert à la réservation.":"Aucune date ouverte.";
+    else if(runs.length===1&&runs[0].s<=(m.getMonth()===today.getMonth()&&m.getFullYear()===today.getFullYear()?today.getDate():1)&&runs[0].e===last.getDate())sum="Ouvert tout le mois.";
+    else sum="Ouvert : "+runs.map(r=>r.s===r.e?`le ${r.s}`:`du ${r.s} au ${r.e}`).join(", ")+".";
+    root.append(h("article",{class:"card month"},h("h3",{text:mn}),
+      h("div",{class:"dow","aria-hidden":"true"},...["L","M","M","J","V","S","D"].map(x=>h("span",{text:x}))),
+      days,h("p",{class:"msum",text:sum})));
+  }
+  $("#lg-future").hidden=!anyFuture;
+}
+
+/* prices */
+function wkPrice(w){return w.offer_total_eur&&w.total_eur&&w.offer_total_eur<w.total_eur?w.offer_total_eur:w.total_eur}
+function renderWeeks(){
+  const S=state.scan,root=$("#weeks");root.replaceChildren();
+  const prog=$("#prog");
+  if(!S||!S.weeks.length){root.append(h("p",{style:"color:var(--muted)",text:S&&S.status==="running"?"Analyse en cours…":"Aucune analyse disponible."}))}
+  else{
+    const prices=S.weeks.filter(w=>w.available).map(wkPrice).filter(Boolean),mn=Math.min(...prices),mx=Math.max(...prices);
+    const groups=new Map();
+    for(const w of S.weeks){const d=pd(w.from),k=d.getFullYear()+"-"+d.getMonth();if(!groups.has(k))groups.set(k,{d,items:[]});groups.get(k).items.push(w)}
+    for(const g of groups.values()){
+      const grid=h("div",{class:"weeks"});
+      for(const w of g.items){
+        const d=pd(w.from),dt=h("span",{class:"dt",text:fRange(d,7)});
+        if(w.available===true&&wkPrice(w)!=null){
+          const p=wkPrice(w),pct=mx>mn?30+70*(p-mn)/(mx-mn):60;
+          const b=h(ST?"div":"button",ST?{class:"wk"}:{class:"wk",type:"button","aria-label":`${fRange(d,7)} : disponible, ${fmtE(p)} les 7 nuits. Vérifier cette semaine.`},dt,
+            h("span",{class:"pr"},fmtE(p),(w.offer_total_eur&&w.total_eur&&w.offer_total_eur<w.total_eur)?h("s",{text:fmtE(w.total_eur)}):null),
+            h("span",{class:"nt",text:`${fmtE(p/7)} / nuit`}),h("span",{class:"bar2",style:`--w:${pct}%`}));
+          if(!ST)b.onclick=()=>{$("#arr").value=w.from;$("#nts").value="7";$("#verifier").scrollIntoView();runCheck()};
+          grid.append(b);
+        }else if(w.available===false){
+          grid.append(h("div",{class:"wk full"},dt,h("span",{class:"pr",text:"Indisponible"})));
+        }else grid.append(h("div",{class:"wk unk"},dt,h("span",{class:"pr",text:"Inconnu"}),h("span",{class:"nt",text:"Prix non lu"})));
+      }
+      root.append(h("div",{class:"pm"},h("h3",{text:g.d.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}),grid));
+    }
+  }
+  if(S&&S.status==="running"){prog.hidden=false;$("#prog-bar").max=S.total||1;$("#prog-bar").value=S.done;$("#prog-t").textContent=`Analyse ${S.done}/${S.total}`}
+  else prog.hidden=true;
+}
+
+/* KPIs */
+function renderKpis(){
+  const S=state.scan,L=state.listing,root=$("#kpis");root.replaceChildren();
+  const mk=(ic,k,v,s)=>h("div",{class:"card kpi"},h("div",{class:"k"},icon(ic),k),h("div",{class:"v"},v),h("div",{class:"s"},s));
+  const sk=()=>h("span",{class:"skeleton","aria-label":"Chargement"});
+  const ready=S&&S.weeks&&S.weeks.length;
+  const av=ready?S.weeks.filter(w=>w.available===true&&wkPrice(w)!=null):[];
+  const nxt=av[0],cheap=av.slice().sort((a,b)=>wkPrice(a)-wkPrice(b))[0];
+  root.append(
+    mk("i-cal","Prochaine semaine libre",ready?(nxt?fRange(pd(nxt.from),7):"Aucune"):sk(),ready&&nxt?`${fmtE(wkPrice(nxt))} pour 7 nuits`:""),
+    mk("i-check","Semaines réservables",ready?`${av.length} / ${S.weeks.length}`:sk(),ready?"arrivées du samedi, 7 nuits":(S&&S.status==="running"?`Analyse ${S.done}/${S.total}`:"")),
+    mk("i-euro","Semaine la moins chère",ready&&cheap?fmtE(wkPrice(cheap)):(ready?"–":sk()),ready&&cheap?fRange(pd(cheap.from),7):""),
+    mk("i-pin","Prix plancher Hoomy",L&&L.price_from_eur?`${fmtE(L.price_from_eur)} / nuit`:sk(),"tarif « à partir de » publié"));
+}
+
+/* live checker */
+function fillNights(){const s=$("#nts");for(let n=2;n<=14;n++)s.append(h("option",{value:n,text:`${n} nuits`}));s.value="7"}
+function setMin(){const m=addD(new Date(),3);$("#arr").min=iso(m);if(!$("#arr").value)$("#arr").value=iso(m)}
+async function runCheck(){
+  const a=$("#arr").value,n=$("#nts").value,res=$("#res"),btn=$("#go");
+  if(!a){res.className="result err";res.replaceChildren(h("strong",{text:"Choisissez une date d'arrivée."}));return}
+  if(a<$("#arr").min){res.className="result err";res.replaceChildren(h("strong",{text:"Date trop proche : le site refuse les arrivées dans moins de 3 jours."}));return}
+  btn.disabled=true;btn.querySelector("span").textContent="Vérification…";
+  res.className="result";res.replaceChildren(h("span",{style:"color:var(--muted)",text:"Interrogation du site Hoomy…"}));
+  try{
+    const r=await api(`/check?arrival=${a}&nights=${n}`),d=pd(a);
+    if(r.available===null){
+      res.className="result err";
+      res.replaceChildren(h("strong",{text:"Pas de tarif pour ces dates."}),
+        h("span",{text:"Le site n'a renvoyé aucun prix : séjour minimum non atteint, dates non ouvertes ou réponse inattendue. Essayez 7 nuits."}));
+    }else if(!r.available){
+      const nx=(state.scan&&state.scan.weeks||[]).find(w=>w.available===true&&w.from>a);
+      res.className="result no";
+      res.replaceChildren(h("div",{class:"status"},icon("i-x"),"Indisponible"),
+        h("div",{text:`Le séjour du ${fRange(d,+n)} n'est pas disponible.`}),
+        nx?h("div",{style:"color:var(--muted)",text:`Prochaine semaine libre après cette date : ${fRange(pd(nx.from),7)}.`}):null);
+    }else{
+      const p=r.offer_total_eur&&r.total_eur&&r.offer_total_eur<r.total_eur?r.offer_total_eur:r.total_eur;
+      const rows=h("ul",{class:"rows"});
+      rows.append(h("li",{},h("span",{text:"Prix moyen par nuit"}),h("strong",{text:fmtE2(p/ +n)})));
+      if(r.tourist_tax_pp_night_eur!=null)rows.append(h("li",{},h("span",{text:"Taxe de séjour (2 adultes)"}),h("strong",{text:fmtE2(r.tourist_tax_pp_night_eur*2*n)})));
+      if(r.free_cancellation_until)rows.append(h("li",{},h("span",{text:"Annulation gratuite jusqu'au"}),h("strong",{text:fD(pd(r.free_cancellation_until),{day:"numeric",month:"long",year:"numeric"})})));
+      if(r.instant_confirmation)rows.append(h("li",{},h("span",{text:"Confirmation"}),h("strong",{text:"Immédiate"})));
+      res.className="result ok";
+      res.replaceChildren(h("div",{class:"status"},icon("i-check"),"Disponible"),
+        h("div",{class:"big"},p!=null?fmtE2(p):"Prix non lu",(r.offer_total_eur&&r.total_eur&&r.offer_total_eur<r.total_eur)?h("s",{text:fmtE2(r.total_eur)}):null),
+        h("div",{style:"color:var(--muted)",text:`${fRange(d,+n)} · ${n} nuits · 2 adultes`}),rows,
+        h("a",{class:"btn btn-cta",href:state.listing?state.listing.url:"#",target:"_blank",rel:"noopener",style:"align-self:flex-start;margin-top:8px"},"Voir l'annonce Hoomy",icon("i-ext")));
+    }
+  }catch(e){res.className="result err";res.replaceChildren(h("strong",{text:"Lecture impossible."}),h("span",{text:String(e.message||e)}))}
+  finally{btn.disabled=false;btn.querySelector("span").textContent="Vérifier la disponibilité"}
+}
+$("#f").addEventListener("submit",e=>{e.preventDefault();runCheck()});
+
+/* gallery + lightbox */
+let cur=0;const lb=$("#lb");
+function showPhoto(i){cur=(i+state.photos.length)%state.photos.length;const p=state.photos[cur];
+  $("#lb-img").src=PH+p;$("#lb-img").alt=`La Belle Bretonnière, photo ${cur+1} sur ${state.photos.length}`;
+  $("#lb-c").textContent=`${cur+1} / ${state.photos.length}`;
+  for(const k of [cur+1,cur-1]){const q=state.photos[(k+state.photos.length)%state.photos.length];new Image().src=PH+q}}
+function renderGallery(){
+  const g=$("#gal");g.replaceChildren();
+  state.photos.forEach((p,i)=>{
+    const img=h("img",{src:PH+p,alt:`La Belle Bretonnière, photo ${i+1} sur ${state.photos.length}`,loading:i<2?"eager":"lazy",decoding:"async"});
+    const b=h("button",{type:"button","aria-label":`Agrandir la photo ${i+1} sur ${state.photos.length}`},img);
+    b.onclick=()=>{showPhoto(i);lb.showModal()};g.append(b)});
+  $("#ph-sub").textContent=state.photos.length?`${state.photos.length} photos de l'annonce Hoomy. Cliquez pour agrandir, flèches du clavier pour naviguer.`:"Aucune photo trouvée dans le dossier hoomy_photos.";
+  if(state.photos.length)$("#hero-img").src=PH+state.photos[0];
+}
+$("#lb-x").onclick=()=>lb.close();$("#lb-p").onclick=()=>showPhoto(cur-1);$("#lb-n").onclick=()=>showPhoto(cur+1);
+lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")showPhoto(cur-1);if(e.key==="ArrowRight")showPhoto(cur+1)});
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+
+/* scan polling */
+let timer=null;
+async function pollScan(){
+  try{state.scan=await api("/scan");}catch(e){}
+  renderKpis();renderWeeks();renderCalendar();
+  clearTimeout(timer);
+  if(state.scan&&state.scan.status==="running")timer=setTimeout(pollScan,3000);
+}
+$("#r-scan").onclick=async()=>{const b=$("#r-scan");b.disabled=true;try{state.scan=await api("/scan?refresh=1")}catch(e){}b.disabled=false;pollScan()};
+$("#r-open").onclick=async()=>{const b=$("#r-open");b.disabled=true;try{state.open=await api("/open");renderCalendar();stamp()}catch(e){}b.disabled=false};
+function stamp(){if(ST){$("#foot").textContent="Instantané des données de locations.hoomy.fr du "+new Date(ST.generated).toLocaleString("fr-FR",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})+" · outil de suivi personnel, non officiel.";return}
+  const t=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  $("#foot").textContent=`Données lues sur locations.hoomy.fr à ${t}${state.scan&&state.scan.updated?` · analyse des prix du ${new Date(state.scan.updated).toLocaleString("fr-FR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}`:""} · outil de suivi personnel, non officiel.`}
+
+/* boot */
+(async function(){
+  if(ST){
+    $("#r-open").hidden=true;$("#r-scan").hidden=true;
+    $("#h-prix").parentElement.querySelector("p").textContent="Séjours de 7 nuits, arrivée le samedi, pour 2 adultes, hors taxe de séjour.";
+    $("#h-ver").textContent="Vérifier une date";
+    $("#h-ver").parentElement.querySelector("p").textContent="Cette version téléphone est un instantané. La vérification en direct se fait depuis l'ordinateur.";
+    const c=document.querySelector("#verifier .checker");c.style.display="block";
+    c.replaceChildren(h("p",{style:"margin:0 0 14px;color:var(--muted)",text:"Pour connaître la disponibilité exacte d'une date, ouvrez l'annonce sur Hoomy."}),
+      h("a",{class:"btn btn-cta",id:"cta-ver",href:"#",target:"_blank",rel:"noopener"},"Ouvrir l'annonce Hoomy",icon("i-ext")));
+    api("/listing").then(L=>{$("#cta-ver").href=L.url});
+  }
+  if(!ST){fillNights();setMin();}renderKpis();
+  try{state.photos=await api("/photos");renderGallery()}catch(e){}
+  try{await loadListing()}catch(e){$("#chips").replaceChildren(h("li",{text:"Annonce illisible"}))}
+  try{state.open=await api("/open")}catch(e){}
+  await pollScan();stamp();
+})();
+</script>
+</body>
+</html>
