@@ -1,10 +1,11 @@
 {
-  "name": "La Belle Bretonni\u00e8re",
+  "name": "La Belle Bretonnière",
   "short_name": "LBB",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6f9",
-  "theme_color": "#2f6f4f",
+  "background_color": "#16181c",
+  "theme_color": "#1f3b2d",
   "icons": [
     {
       "src": "icon-192.png",
